@@ -13,20 +13,20 @@ jobs:
   publish-grafana-operator:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "Dockerfile"
-      registry: "us-docker.pkg.dev"
-      organization: "grafanalabs-global/dockerhub-loki-prod-mirror"
-      image_name: "loki-operator"
+      registry: "ghcr.io"
+      organization: "grafana-community"
+      image_name: "loki-operator/operator"
       tag: "latest"
-      push: false
+      push: true
 
   publish-openshift-operator:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "Dockerfile"
@@ -42,7 +42,7 @@ jobs:
   publish-openshift-bundle:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "bundle/openshift/bundle.Dockerfile"
@@ -58,7 +58,7 @@ jobs:
   publish-openshift-size-calculator:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "calculator.Dockerfile"
@@ -74,7 +74,7 @@ jobs:
   publish-openshift-passthrough-gateway:
     permissions:
       contents: read
-      id-token: write
+      packages: write
     uses: ./.github/workflows/operator-reusable-image-build.yml
     with:
       dockerfile: "passthrough-gateway.Dockerfile"
