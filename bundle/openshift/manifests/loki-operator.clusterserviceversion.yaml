@@ -158,7 +158,7 @@ metadata:
     categories: OpenShift Optional, Logging & Tracing, Observability
     certified: "false"
     containerImage: quay.io/openshift-logging/loki-operator:0.1.0
-    createdAt: "2026-11-18T18:39:55Z"
+    createdAt: "2026-12-11T09:27:00Z"
     description: |
       The Loki Operator for OCP provides a means for configuring and managing a Loki stack for cluster logging.
       ## Prerequisites and Requirements
@@ -2043,7 +2043,6 @@ spec:
               - name: loki-operator-metrics-cert
                 secret:
                   defaultMode: 420
-                  optional: true
                   secretName: loki-operator-metrics
       permissions:
       - rules:

@@ -18,7 +18,6 @@ spec:
       - name: loki-operator-metrics-cert
         secret:
           defaultMode: 420
-          optional: true
           secretName: loki-operator-metrics
       securityContext:
         runAsNonRoot: true
