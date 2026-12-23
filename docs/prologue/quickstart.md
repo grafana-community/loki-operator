@@ -32,6 +32,19 @@ If you want to test local changes from your repository fork, you need to provide
 make oci-build oci-push quickstart REGISTRY_BASE=quay.io/my-company-org
 ```
 
+## Deploy on Kubernetes without OLM
+
+Install [cert-manager](https://cert-manager.io/docs/installation/) first, because it issues the operator's webhook certificate. Then, from a clone of this repository, run:
+
+```shell
+kubectl apply --server-side -k config/overlays/kubernetes
+kubectl -n loki-operator rollout status deployment/loki-operator-controller-manager
+```
+
+To create a LokiStack you also need a StorageClass and an [object storage secret]({{< ref "object_storage.md" >}}).
+
+To check the installation end to end on a throwaway kind cluster, run `make test-kubernetes-overlay`.
+
 ## Further reading
 
 For detailed instructions on how to start hacking on the Loki Operator, please follow one of the two guides:

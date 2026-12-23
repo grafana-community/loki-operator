@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loki-operator-controller-manager
+  namespace: loki-operator
+spec:
+  template:
+    spec:
+      containers:
+      - name: manager
+        # Set here because `make bundle` and `make deploy` rewrite the image in config/manager.
+        image: docker.io/grafana/loki-operator:0.12.0
+      volumes:
+      - name: webhook-cert
+        secret:
+          # Created by cert-manager, see config/certmanager. The community overlay uses the OLM name.
+          secretName: loki-operator-webhook-server-cert

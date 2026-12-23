@@ -235,6 +235,10 @@ quickstart: $(KIND) ## Quickstart full dev environment on local kind cluster
 quickstart-cleanup: $(KIND) ## Cleanup for quickstart set up
 	$(KIND) delete cluster
 
+.PHONY: test-kubernetes-overlay
+test-kubernetes-overlay: ## Install the kubernetes overlay on the current kind cluster, then write and read a log line
+	@./hack/test-kubernetes-overlay.sh
+
 .PHONY: run
 run: generate manifests ## Run against the configured Kubernetes cluster in ~/.kube/config
 	go run ./cmd/loki-operator/main.go
